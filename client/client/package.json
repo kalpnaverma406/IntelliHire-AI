@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0"
+  },
+  "dependencies": {
+    "client": "file:.."
+  }
+}
