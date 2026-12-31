@@ -1,21 +1,32 @@
 import express from "express";
-import isAuth from "../middlewares/isAuth.js"
-import {upload} from "../middlewares/multer.js"
-import { analyzeResume, finishInterview, generateQuestion, getInterviewReport, getMyInterviews, submitAnswer } from "../controllers/interview.controller.js";
+import isAuth from "../middlewares/isAuth.js";
+import { upload } from "../middlewares/multer.js";
 
+import {
+  analyzeResume,
+  finishInterview,
+  generateQuestion,
+  getInterviewReport,
+  getMyInterviews,
+  submitAnswer,
+  deleteInterview
+} from "../controllers/interview.controller.js";
 
-const interviewRouter =express.Router()
+const interviewRouter = express.Router();
 
-interviewRouter.post("/resume",isAuth,upload.single("resume"),analyzeResume)
-interviewRouter.post("/generate-questions",isAuth,generateQuestion)
-interviewRouter.post("/submit-answer",isAuth,submitAnswer)
-interviewRouter.post("/finish",isAuth,finishInterview)
+interviewRouter.post("/resume", isAuth, upload.single("resume"), analyzeResume);
 
-interviewRouter.get("/get-interview",isAuth,getMyInterviews)
-interviewRouter.get("/report/:id",isAuth,getInterviewReport)
+interviewRouter.post("/generate-questions", isAuth, generateQuestion);
 
+interviewRouter.post("/submit-answer", isAuth, submitAnswer);
 
+interviewRouter.post("/finish", isAuth, finishInterview);
 
-export default interviewRouter
+interviewRouter.get("/get-interview", isAuth, getMyInterviews);
 
+interviewRouter.get("/report/:id", isAuth, getInterviewReport);
 
+// Delete interview
+interviewRouter.delete("/delete-interview/:id", isAuth, deleteInterview);
+
+export default interviewRouter;
