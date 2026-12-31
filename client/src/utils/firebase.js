@@ -3,7 +3,7 @@ import { initializeApp } from "firebase/app";
 import {getAuth ,GoogleAuthProvider} from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_APIKEY,
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: "intellihire-1ff27.firebaseapp.com",
   projectId: "intellihire-1ff27",
   storageBucket: "intellihire-1ff27.firebasestorage.app",
